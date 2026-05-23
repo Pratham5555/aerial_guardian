@@ -1,0 +1,50 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# venv
+venv/
+env/
+.venv/
+
+# model weights - too large for git
+*.pt
+*.onnx
+*.engine
+weights/
+
+# outputs and temp
+outputs/
+*.mp4
+*.avi
+
+# data - download separately
+data/
+
+# ide
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# os
+.DS_Store
+Thumbs.db
+
+# misc
+.env
+*.log
+.tmp/
+
+# test/dev helpers
+tools/
+
+# claude
+CLAUDE.md
+.claude/

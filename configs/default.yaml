@@ -1,0 +1,64 @@
+# aerial_guardian config
+# tuned for VisDrone person detection from drone footage
+# last updated after a few rounds of testing on the val set
+
+detector:
+  model_path: "yolov8n.pt"
+  # only care about person class (class 0 in COCO)
+  target_classes: [0]
+  # dropped this from 0.25 to catch distant pedestrians
+  # tradeoff: more false positives on tiny blobs, but recall went up noticeably
+  confidence_threshold: 0.15
+  # bumped up slightly - overlapping detections were messing with tracker
+  nms_iou_threshold: 0.5
+  # input size - 640 is default, tried 1280 but fps tanked on my 3060
+  input_size: 640
+  # filter out bboxes smaller than this (pixels^2)
+  # helps remove noise detections that are like 3x3px
+  min_bbox_area: 100
+  # filter out unreasonably large boxes too
+  max_bbox_area: 50000
+
+tracker:
+  # bytetrack params
+  track_thresh: 0.4
+  # this is the key one - bytetrack's second association picks up low-conf dets
+  track_buffer: 30
+  match_thresh: 0.8
+  # how many frames to keep a lost track before deletion
+  max_time_lost: 30
+  # min hits before a track is confirmed
+  min_hits: 3
+
+stabilization:
+  enabled: true
+  # orb features for motion estimation
+  # tried SIFT first but it was way too slow for real-time
+  method: "orb"
+  max_features: 500
+  # ransac reprojection threshold
+  ransac_thresh: 5.0
+  # smoothing window for the accumulated transform
+  smoothing_window: 5
+
+visualization:
+  # trajectory trail length in frames
+  trail_length: 30
+  # bbox thickness
+  bbox_thickness: 2
+  # show fps counter
+  show_fps: true
+  # show active track count
+  show_track_count: true
+  # trail line thickness
+  trail_thickness: 2
+  # resize output for display (0 = no resize)
+  display_width: 1280
+
+output:
+  save_video: true
+  output_dir: "outputs"
+  # codec - mp4v works everywhere, h264 needs specific opencv build
+  codec: "mp4v"
+  # 0 = match input fps
+  output_fps: 0

@@ -1,0 +1,17 @@
+# core
+ultralytics>=8.0.196
+opencv-python>=4.8.0
+numpy>=1.24.0
+
+# tracking
+# bytetrack doesn't have a clean pip package, vendored the core logic
+# see tracker/byte_tracker.py for details
+lap>=0.4.0
+scipy>=1.10.0
+filterpy>=1.4.5
+
+# config
+pyyaml>=6.0
+
+# optional - uncomment if you want onnx export later
+# onnxruntime-gpu>=1.16.0
