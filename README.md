@@ -15,17 +15,19 @@ Built this over a few days as a research-engineering exercise. The goal was a pr
 ## Setup
 
 ```bash
-# create a virtual environment (recommended)
-python -m venv venv
-source venv/bin/activate  # or venv\Scripts\activate on windows
+# install torch + torchvision with CUDA first
+# (skip this if you already have torch with GPU support)
+pip install torch==2.5.1+cu118 torchvision==0.20.1+cu118 --index-url https://download.pytorch.org/whl/cu118
 
-# install dependencies
+# then install the rest
 pip install -r requirements.txt
 
 # yolov8n weights download automatically on first run
 ```
 
-Tested on Python 3.10 with an RTX 3060 laptop GPU. Should work on anything with CUDA support, but FPS will vary.
+**Important:** Install torch with CUDA *before* the other deps. If you let pip resolve torch on its own it pulls a CPU-only build and you'll get `torchvision::nms does not exist` errors.
+
+Tested on Python 3.12 with a GTX 1650 laptop GPU. Should work on anything with CUDA support, but FPS will vary.
 
 ## Usage
 
@@ -128,8 +130,8 @@ These are rough numbers - varies with scene complexity and number of detections.
 ## Hardware
 
 Developed and tested on:
-- NVIDIA RTX 3060 Laptop GPU (6GB VRAM)
-- i7-11800H
+- NVIDIA GTX 1650 Laptop GPU (4GB VRAM)
+- i5-11300H
 - 16GB RAM
 - Windows 11
 

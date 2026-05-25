@@ -33,6 +33,17 @@ class YOLODetector:
             verbose=False,
         )
 
+        # scale area thresholds relative to frame size
+        # the config values assume ~1080p, so we scale proportionally
+        # without this, 4K footage gets all its detections filtered out
+        frame_h, frame_w = frame.shape[:2]
+        ref_area = 1920 * 1080
+        frame_area = frame_w * frame_h
+        area_scale = frame_area / ref_area
+
+        min_area = self.min_bbox_area * area_scale
+        max_area = self.max_bbox_area * area_scale
+
         detections = []
         for result in results:
             boxes = result.boxes
@@ -49,9 +60,9 @@ class YOLODetector:
                 h = xyxy[3] - xyxy[1]
                 area = w * h
 
-                if area < self.min_bbox_area:
+                if area < min_area:
                     continue
-                if area > self.max_bbox_area:
+                if area > max_area:
                     continue
 
                 # aspect ratio sanity check
