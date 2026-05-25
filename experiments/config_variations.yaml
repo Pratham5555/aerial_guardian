@@ -1,0 +1,33 @@
+# Config variations I tested
+# keeping these around for reference
+
+# --- aggressive detection (more recall, more noise) ---
+# detector:
+#   confidence_threshold: 0.10
+#   min_bbox_area: 50
+# result: way too many FPs, tracker couldn't keep up
+
+# --- conservative detection (fewer FPs, misses distant people) ---
+# detector:
+#   confidence_threshold: 0.30
+#   min_bbox_area: 200
+# result: clean but lost ~40% of detections
+
+# --- high-res mode (offline processing) ---
+# detector:
+#   input_size: 1280
+#   confidence_threshold: 0.15
+# result: better recall, ~14fps. usable for offline batch processing
+
+# --- fast mode (lower quality, higher fps) ---
+# detector:
+#   input_size: 416
+#   confidence_threshold: 0.20
+# tracker:
+#   max_time_lost: 15
+# result: ~55fps but noticeably worse tracking
+
+# --- no stabilization baseline ---
+# stabilization:
+#   enabled: false
+# result: more ID switches during pans, otherwise similar
