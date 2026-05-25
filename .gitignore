@@ -45,6 +45,6 @@ Thumbs.db
 # test/dev helpers
 tools/
 
-# claude
+# misc config
 CLAUDE.md
 .claude/
