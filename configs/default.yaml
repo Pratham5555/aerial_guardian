@@ -21,14 +21,16 @@ detector:
 
 tracker:
   # bytetrack params
-  track_thresh: 0.4
+  track_thresh: 0.3
   # this is the key one - bytetrack's second association picks up low-conf dets
-  track_buffer: 30
-  match_thresh: 0.8
-  # how many frames to keep a lost track before deletion
-  max_time_lost: 30
+  track_buffer: 60
+  # lowered from 0.8 - more permissive matching helps during camera motion
+  # was losing IDs because IoU dropped below 0.8 during fast pans
+  match_thresh: 0.6
+  # bumped up from 30 - keeps lost tracks alive longer during brief occlusions
+  max_time_lost: 60
   # min hits before a track is confirmed
-  min_hits: 3
+  min_hits: 2
 
 stabilization:
   enabled: true

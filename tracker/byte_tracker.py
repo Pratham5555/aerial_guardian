@@ -222,9 +222,10 @@ class BYTETracker:
             rem_boxes = np.array([t.get_bbox() for t in remaining_trackers])
             iou_matrix_2 = iou_batch(dets_low[:, :4], rem_boxes)
             cost_2 = 1.0 - iou_matrix_2
-            # lower threshold for second pass
+            # more permissive for second pass - these are low-conf dets that
+            # we'd rather associate than lose the track entirely
             matches_2, unmatched_dets_2, unmatched_trks_2 = linear_assignment(
-                cost_2, 0.6
+                cost_2, 0.7
             )
         else:
             matches_2 = np.empty((0, 2), dtype=int)

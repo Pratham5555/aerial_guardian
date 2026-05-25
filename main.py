@@ -93,15 +93,13 @@ def process_video(input_path, config_path="configs/default.yaml", display=True):
         # 2. detect persons
         detections = detector.detect(frame)
 
-        # 3. compensate detection positions for camera motion
-        # shift detections opposite to camera motion so tracker sees "stabilized" coords
-        # this helps IoU matching a lot during pans
-        if len(detections) > 0 and (abs(dx) > 1 or abs(dy) > 1):
-            # NOTE: tried shifting tracker predictions instead of detections
-            # both approaches work, this one was simpler to implement
-            pass  # motion is already accounted for in the tracker's prediction step
-            # TODO: actually implement detection shifting - for now the tracker
-            # handles most motion through its velocity model
+        # 3. compensate tracker predictions for camera motion
+        # shift all predicted track positions by the camera displacement
+        # so IoU matching doesn't break during pans/tilts
+        if abs(dx) > 1 or abs(dy) > 1:
+            for t in tracker.trackers:
+                t.state[0] += dx  # shift predicted cx
+                t.state[1] += dy  # shift predicted cy
 
         # 4. update tracker
         tracks = tracker.update(detections)
